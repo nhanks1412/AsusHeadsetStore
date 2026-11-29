@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASUS Gear | Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/global.css" />
+    <link rel="stylesheet" href="assets/css/auth.css" />
+  </head>
+  <body>
+    <div class="register-container">
+      <div class="register-card">
+        <div class="brand-header">
+          <h2>ASUS <span class="highlight-rog">Headset</span></h2>
+          <p>Welcome to Asus Headphones</p>
+        </div>
+
+        <form action="#" method="POST" class="gaming-form" id="loginForm">
+          <div id="alertBox" style="display: none" class="alert-box"></div>
+
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <div class="options-group">
+            <label class="remember-me">
+              <input type="checkbox" name="remember" />
+              Remember me
+            </label>
+            <a href="forgot_password.html" class="forgot-pwd"
+              >Forgot Password?</a
+            >
+          </div>
+
+          <button type="submit" class="btn-gaming">LOGIN</button>
+
+          <p class="login-link">
+            New to the Register? <a href="register.html">register here</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

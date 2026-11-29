@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASUS Gear | Manager Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/global.css?v=3" />
+    <link rel="stylesheet" href="assets/css/manager.css?v=2" />
+  </head>
+
+  <body class="manager-page" style="display: none">
+    <aside class="manager-sidebar">
+      <div class="manager-brand">
+        <h2>ASUS <span class="highlight-rog">MANAGER</span></h2>
+        <span style="font-size: 13px; color: var(--text-muted)">Command Center V2.0</span>
+      </div>
+
+      <ul class="manager-menu" id="managerNav">
+        <li class="active" data-target="tab-products">📦 Inventory & Products</li>
+        <li data-target="tab-orders">🛒 Customer Orders</li>
+        <li data-target="tab-banner">🖼️ Hero Banner Settings</li>
+        <li class="back-store" onclick="window.location.href = 'index.html'">⬅ Back to Store</li>
+      </ul>
+    </aside>
+
+    <main class="manager-main">
+      <div class="manager-tab active" id="tab-products">
+        <div class="manager-header">
+          <h2>PRODUCT <span class="highlight-rog">INVENTORY</span></h2>
+          <button class="btn-gaming" id="openAddModalBtn">+ ADD NEW PRODUCT</button>
+        </div>
+
+        <div class="manager-toolbar" style="display: flex; gap: 15px; margin-bottom: 20px; background: #fff; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="flex: 2">
+            <input type="text" id="searchProduct" placeholder="🔍 Search product by name..." style="width: 100%; padding: 10px 15px; border: 1px solid #ccc; border-radius: 4px; outline: none; font-family: inherit;" />
+          </div>
+          <div style="flex: 1">
+            <select id="filterBrand" style="width: 100%; padding: 10px 15px; border: 1px solid #ccc; border-radius: 4px; outline: none; font-family: inherit;">
+              <option value="ALL">All Brands</option>
+              <option value="ROG">ROG (Republic of Gamers)</option>
+              <option value="TUF">TUF Gaming</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product Name</th>
+              <th>Brand</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="manager-tab" id="tab-orders">
+        <div class="manager-header">
+          <h2>ORDER <span class="highlight-rog">MANAGEMENT</span></h2>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="manager-tab" id="tab-banner">
+        <div class="manager-header">
+          <h2>HERO <span class="highlight-rog">BANNER</span></h2>
+        </div>
+
+        <div class="profile-card" style="max-width: 800px; margin: 0 auto; background: var(--bg-white); padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);">
+          <form id="managerBannerForm" class="gaming-form" enctype="multipart/form-data">
+            <div class="form-row" style="margin-bottom: 25px; border-bottom: 2px solid var(--border-color); padding-bottom: 15px;">
+              <div class="input-group" style="flex: 1">
+                <label style="color: var(--primary-red); font-weight: bold">SELECT SLIDE TO EDIT</label>
+                <select name="banner_id" id="select_banner_id" style="width: 100%; padding: 10px; font-weight: bold; font-family: inherit; border: 1px solid #ccc; border-radius: 4px;">
+                  <option value="1">Slide 1: Product Banner</option>
+                  <option value="2">Slide 2: Event banner</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group" style="flex: 1">
+                <label>Badge Text</label>
+                <input type="text" name="badge" id="ban_badge" placeholder="ADVERTISING SPACE AVAILABLE" />
+              </div>
+              <div class="input-group" style="flex: 1">
+                <label>Button Text</label>
+                <input type="text" name="btn_text" id="ban_btn_text" placeholder="WATCH NOW" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group" style="flex: 1">
+                <label>Headline</label>
+                <input type="text" name="headline" id="ban_headline" required placeholder="WAITING FOR DATA" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group" style="flex: 1">
+                <label>Description</label>
+                <textarea name="subtext" id="ban_subtext" rows="3" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; outline: none; font-family: inherit;" placeholder="Event banner image and content..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group" style="flex: 1">
+                <label>Button Link</label>
+                <input type="text" name="btn_link" id="ban_btn_link" placeholder="e.g., products.html" />
+              </div>
+            </div>
+
+            <div class="form-row" style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px dashed #ccc; margin-bottom: 20px;">
+              <div class="input-group" style="flex: 1; margin-bottom: 0">
+                <label>Upload Banner Image <small>(Recommended dimensions: 1920x600 landscape)</small></label>
+                <input type="file" name="image_file" accept="image/png, image/jpeg, image/webp" style="padding: 8px; background: white; border-radius: 4px; border: 1px solid var(--border-color); width: 95%;" />
+              </div>
+              <div class="input-group" style="flex: 1; margin-bottom: 0">
+                <label>OR Paste Image URL</label>
+                <input type="text" name="image_url" id="ban_image_url" placeholder="https://link-to-image.jpg" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-gaming btn-full" id="submitBannerBtn">PUBLISH BANNER</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <div class="admin-modal" id="productModal">
+      <div class="modal-content" style="max-width: 900px">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add New Product</h2>
+          <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+
+        <form id="managerProductForm" class="gaming-form" enctype="multipart/form-data">
+          <input type="hidden" name="product_id" id="hidden_product_id" />
+          <div class="form-row">
+            <div class="input-group" style="flex: 2">
+              <label>Product Name <span style="color: red">*</span></label>
+              <input type="text" name="name" id="prod_name" required placeholder="e.g., ROG Centra True Wireless" />
+            </div>
+            <div class="input-group" style="flex: 1">
+              <label>Brand Line <span style="color: red">*</span></label>
+              <select name="brand_line" id="prod_brand" required>
+                <option value="ROG">ROG (Republic of Gamers)</option>
+                <option value="TUF">TUF Gaming</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group" style="flex: 1">
+              <label>Wireless Latency <span style="color: red">*</span></label>
+              <select name="wireless_latency" id="prod_latency" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; outline: none; font-family: inherit;">
+                <option value="2.4GHz Ultra-low">2.4GHz Ultra-low</option>
+                <option value="Bluetooth 5.2">Bluetooth 5.2</option>
+                <option value="Bluetooth 5.3">Bluetooth 5.3</option>
+                <option value="Wired (Type C/3.5mm)">Wired (Type C/3.5mm)</option>
+              </select>
+            </div>
+            <div class="input-group" style="flex: 1">
+              <label>Audio Tech <span style="color: red">*</span></label>
+              <select name="surround_sound" id="prod_audio" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; outline: none; font-family: inherit;">
+                <option value="Virtual 7.1 Surround">Virtual 7.1 Surround</option>
+                <option value="High-Res ESS Quad-DAC">High-Res ESS Quad-DAC</option>
+                <option value="Stereo">Stereo (Standard)</option>
+                <option value="Spatial Audio">Spatial Audio</option>
+              </select>
+            </div>
+            <div class="input-group" style="flex: 1">
+              <label>Microphone <span style="color: red">*</span></label>
+              <select name="noise_canceling" id="prod_mic" required style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; outline: none; font-family: inherit;">
+                <option value="AI Noise-Canceling">AI Noise-Canceling</option>
+                <option value="Detachable Boom Mic">Detachable Boom Mic</option>
+                <option value="Built-in Mic">Built-in Mic</option>
+                <option value="None">None</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group" style="flex: 1">
+              <label>Stock Quantity <span style="color: red">*</span></label>
+              <input type="number" name="stock" id="prod_stock" required placeholder="50" />
+            </div>
+            <div class="input-group" style="flex: 1">
+              <label>Selling Price ($) <span style="color: red">*</span></label>
+              <input type="number" step="0.01" name="price" id="prod_price" required placeholder="199.99" />
+            </div>
+            <div class="input-group" style="flex: 1">
+              <label>Old Price ($) - Optional</label>
+              <input type="number" step="0.01" name="old_price" id="prod_old_price" placeholder="For Flash Sales" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group" style="flex: 1">
+              <label>Detailed Description <span style="color: red">*</span></label>
+              <textarea name="description" id="prod_description" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-row" style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px dashed #ccc; margin-bottom: 20px;">
+            <div class="input-group" style="flex: 1; margin-bottom: 0">
+              <label>Upload Main Image <small> </small></label>
+              <input type="file" name="image_file" accept="image/png, image/jpeg, image/webp" style="padding: 8px; background: white; border-radius: 4px; border: 1px solid var(--border-color); width: 95%;" />
+            </div>
+            <div class="input-group" style="flex: 1; margin-bottom: 0">
+              <label>OR Paste Image URL</label>
+              <input type="text" name="image_url" id="prod_image_url" placeholder="https://link-to-image.jpg" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gaming btn-full" id="submitProductBtn">SAVE PRODUCT</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="admin-modal" id="orderDetailModal">
+      <div class="modal-content" style="max-width: 700px">
+        <div class="modal-header">
+          <h2>Order Details <span id="modalOrderId" style="color: var(--primary-red);"></span></h2>
+          <button class="close-modal" id="closeOrderModalBtn">&times;</button>
+        </div>
+        <div style="padding: 20px;">
+          <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; border: 1px dashed #ccc;">
+            <p style="margin: 0 0 10px 0;"><strong>Customer:</strong> <span id="modalCustomerName"></span></p>
+            <p style="margin: 0 0 10px 0;"><strong>Phone:</strong> <span id="modalCustomerPhone"></span></p>
+            <p style="margin: 0;"><strong>Address:</strong> <span id="modalCustomerAddress"></span></p>
+            <div class="cancel-reason-alert" id="modalCancelReasonBox">
+              <strong>Cancel Reason:</strong> <span id="modalCancelReasonText"></span>
+            </div>
+          </div>
+          
+          <table class="data-table" style="margin: 0;">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="orderDetailTableBody">
+            </tbody>
+          </table>
+          
+          <div style="text-align: right; margin-top: 20px; font-size: 22px;">
+            <strong>Grand Total: <span id="modalOrderTotal" style="color: var(--primary-red);">$0.00</span></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-modal" id="cancelOrderModal">
+      <div class="modal-content" style="max-width: 520px">
+        <div class="modal-header">
+          <h2>Cancel Order <span id="cancelModalOrderCode" style="color: var(--primary-red);"></span></h2>
+          <button class="close-modal" id="closeCancelModalBtn">&times;</button>
+        </div>
+        <form id="cancelOrderForm" style="padding: 20px;">
+          <input type="hidden" id="cancel_order_id" name="order_id" />
+          <p style="margin: 0 0 15px 0; color: #636e72; font-weight: 600;">
+            Please select a reason for cancelling this order:
+          </p>
+
+          <div class="cancel-reason-list">
+            <label class="cancel-reason-item">
+              <input type="radio" name="cancel_reason_option" value="Guest requested cancellation" checked />
+              <span>Guest requested cancellation</span>
+            </label>
+            <label class="cancel-reason-item">
+              <input type="radio" name="cancel_reason_option" value="Customer ordered the wrong product" />
+              <span>Customer ordered the wrong product</span>
+            </label>
+            <label class="cancel-reason-item">
+              <input type="radio" name="cancel_reason_option" value="The customer needs to change their payment method" />
+              <span>The customer needs to change their payment method</span>
+            </label>
+            <label class="cancel-reason-item">
+              <input type="radio" name="cancel_reason_option" value="OTHER" />
+              <span>Other reason</span>
+            </label>
+          </div>
+
+          <div class="other-reason-box" id="otherReasonBox">
+            <textarea
+              id="other_reason_input"
+              rows="3"
+              placeholder="Enter specific cancellation reason..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-gaming btn-full" id="submitCancelOrderBtn">
+            CONFIRM CANCELLATION
+          </button>
+        </form>
+      </div>
+    </div>
+   <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+   <script src="assets/js/script.js?v=11"></script>
+  </body>
+</html>

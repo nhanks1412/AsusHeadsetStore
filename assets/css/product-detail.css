@@ -1,0 +1,358 @@
+/* PRODUCT DETAIL PAGE STYLES */
+.pdp-wrapper { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+
+.pdp-top-section { display: flex; gap: 50px; align-items: flex-start; margin-bottom: 50px; }
+.pdp-left-col { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+.pdp-right-col { flex: 1; }
+
+/* Photo Frames and Prices */
+.pdp-gallery { background: #f8f9fa; padding: 40px; border-radius: 8px; text-align: center; border: 1px solid var(--border-color); }
+.pdp-main-image { max-width: 100%; height: 400px; object-fit: contain; }
+.pdp-brand { color: #636e72; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+.pdp-title { font-size: 36px; font-weight: 700; margin-bottom: 20px; line-height: 1.2; }
+.pdp-price-box { display: flex; align-items: baseline; gap: 15px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+.pdp-current-price { font-size: 32px; color: var(--primary-red); font-weight: 700; }
+.pdp-old-price { font-size: 20px; color: #b2bec3; text-decoration: line-through; }
+
+/* Technical Specifications (Tech Specs) */
+.pdp-specs { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px; }
+.pdp-specs h3 { margin-bottom: 15px; font-size: 20px; border-bottom: 2px solid var(--primary-red); display: inline-block; padding-bottom: 5px; }
+.spec-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #eee; }
+.spec-item:last-child { border-bottom: none; }
+.spec-label { font-weight: 600; color: #2d3436; }
+.spec-value { color: #636e72; }
+
+/* Purchasing Area */
+.pdp-actions { display: flex; gap: 15px; margin-top: 30px; }
+.pdp-actions input { width: 80px; padding: 15px; text-align: center; font-size: 18px; font-weight: bold; border: 1px solid var(--border-color); border-radius: 4px; }
+.btn-add { flex: 1; font-size: 18px; letter-spacing: 1px; }
+
+/* Horizontal Description (Bottom Section) */
+.pdp-bottom-section { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 8px; padding: 40px; }
+.pdp-bottom-section h3 { font-size: 24px; margin-bottom: 20px; border-bottom: 2px solid var(--primary-red); display: inline-block; padding-bottom: 5px; }
+.pdp-desc { line-height: 1.8; color: #2d3436; font-size: 16px; }
+.pdp-desc img { max-width: 100%; height: auto; border-radius: 6px; margin: 15px 0; }
+
+/* REVIEW SECTION STYLES */
+.pdp-reviews-section { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 8px; padding: 40px; margin-top: 30px; }
+.pdp-reviews-section h3 { font-size: 24px; margin-bottom: 20px; border-bottom: 2px solid var(--primary-red); display: inline-block; padding-bottom: 5px; }
+.review-summary { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; background: #f8f9fa; padding: 20px; border-radius: 8px; }
+.review-summary h1 { font-size: 48px; color: var(--primary-red); margin: 0; }
+.review-summary .stars { font-size: 24px; color: #f1c40f; }
+
+/* Star rating form */
+.review-form-box { margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px dashed var(--border-color); }
+.star-input { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 5px; margin-bottom: 15px; }
+.star-input input { display: none; }
+.star-input label { font-size: 30px; color: #ccc; cursor: pointer; transition: color 0.2s; }
+.star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label { color: #f1c40f; }
+
+/* List of comments and pagination */
+.review-list { display: flex; flex-direction: column; gap: 20px; }
+.review-card { background: #fdfdfd; border: 1px solid #eee; padding: 20px; border-radius: 8px; }
+.review-card-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.review-user { font-weight: bold; color: #2d3436; }
+.review-date { font-size: 12px; color: #b2bec3; }
+.review-stars { color: #f1c40f; font-size: 16px; margin-bottom: 10px; }
+.review-pagination { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+.page-btn { padding: 8px 15px; border: 1px solid var(--border-color); background: white; cursor: pointer; border-radius: 4px; transition: 0.3s; font-weight: bold;}
+.page-btn:hover { background: #eee; }
+.page-btn.active { background: var(--primary-red); color: white; border-color: var(--primary-red); }
+
+/* 1. PRODUCT COMPARISON MODAL */
+.compare-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.compare-modal.show {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+.compare-content {
+  background: #fff;
+  width: 95%;
+  max-width: 1000px;
+  max-height: 90vh;
+  border-radius: 8px;
+  overflow-y: auto;
+  position: relative;
+  border-top: 5px solid var(--primary-red);
+}
+.compare-header {
+  padding: 20px 30px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.compare-header h2 {
+  margin: 0;
+  color: var(--text-main);
+}
+.close-compare {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #636e72;
+}
+.close-compare:hover {
+  color: var(--primary-red);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+.compare-table th,
+.compare-table td {
+  padding: 15px;
+  border: 1px solid #eee;
+  vertical-align: middle;
+}
+.compare-table th {
+  background: #f8f9fa;
+  color: #2d3436;
+  width: 150px;
+  text-align: left;
+  font-weight: bold;
+}
+.compare-table img {
+  max-width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+.compare-table .prod-name {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 10px 0;
+  color: var(--text-main);
+}
+.compare-table .prod-price {
+  color: var(--primary-red);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/*  2. NAVBAR, FILTERS & COMPARE BAR ON SCROLL */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+}
+
+.products-container,
+.products-main {
+  align-items: flex-start !important;
+  overflow: visible !important;
+}
+
+.filter-sidebar {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 85px !important;
+  max-height: calc(100vh - 105px);
+  overflow-y: auto;
+  z-index: 800;
+}
+
+.filter-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.filter-sidebar::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.products-header {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 68px !important;
+  z-index: 900;
+  background-color: #ffffff !important;
+  padding: 15px 20px !important;
+  margin-bottom: 25px !important;
+  border-radius: 8px;
+  border-bottom: 2px solid #eee;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* 3. TAG FRAME, PRICE, AND RATING STARS */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.rating-stars-box {
+  color: #f39c12;
+  font-size: 16px;
+  margin-top: 5px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rating-stars-box .rating-text {
+  color: #636e72;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: auto 0 15px 0;
+  padding-top: 8px;
+}
+.price-row .old-price {
+  text-decoration: line-through;
+  color: #95a5a6;
+  font-size: 15px;
+  font-weight: 600;
+}
+.price-row .price {
+  color: var(--primary-red, #e60023);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 4. GROUP OF 2 BUTTONS: ADD TO CART and BUY NOW */
+.card-action-btns {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  width: 100%;
+}
+.btn-cart-secondary {
+  flex: 1;
+  padding: 10px 6px;
+  background-color: #1e272e;
+  color: #ffffff;
+  border: 1px solid #1e272e;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+}
+.btn-cart-secondary:hover {
+  background-color: #ffffff;
+  color: #1e272e;
+}
+.btn-buy-now-primary {
+  flex: 1;
+  padding: 10px 6px !important;
+  font-size: 13px !important;
+  margin: 0 !important;
+}
+
+/* ALIGN QUANTITY SELECTOR, ADD TO CART, BUY NOW */
+.pdp-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 25px !important;
+  width: 100% !important;
+  max-width: 460px !important; 
+}
+
+.pdp-actions input[type="number"] {
+  width: 65px !important;
+  height: 46px !important;
+  padding: 0 5px !important;
+  margin: 0 !important;
+  text-align: center !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  border: 1px solid #dcdde1 !important;
+  border-radius: 4px !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+.pdp-actions .btn-add,
+.pdp-actions .btn-buy-now {
+  flex: 1 1 0% !important;
+  width: auto !important; 
+  height: 46px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important; 
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  text-transform: uppercase !important;
+  transition: all 0.25s ease !important;
+  box-sizing: border-box !important;
+}
+
+.pdp-actions .btn-add {
+  background-color: #ef2121 !important;
+  color: #ffffff !important;
+  border: 2px solid #eff1f3 !important;
+}
+.pdp-actions .btn-add:hover:not(:disabled) {
+  background-color: #ffffff !important;
+  color: #fafcfd !important;
+}
+
+/* Nút BUY NOW: Tông đỏ ROG nổi bật */
+.pdp-actions .btn-buy-now {
+  background-color: var(--primary-red, #e60023) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--primary-red, #e60023) !important;
+}
+.pdp-actions .btn-buy-now:hover:not(:disabled) {
+  background-color: #c4001d !important;
+  border-color: #c4001d !important;
+}
+
+/* Out-of-stock status */
+.pdp-actions .btn-add:disabled,
+.pdp-actions .btn-buy-now:disabled {
+  background-color: #636e72 !important;
+  border-color: #636e72 !important;
+  color: #ffffff !important;
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+.review-textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+  margin-bottom: 15px;
+  resize: none; 
+  box-sizing: border-box; 
+}

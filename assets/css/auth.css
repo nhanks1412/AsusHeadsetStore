@@ -1,0 +1,194 @@
+/* Khối bao bọc toàn màn hình và căn giữa form */
+.register-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+
+  background-color: var(--bg-body);
+  background-image: radial-gradient(
+    circle at top right,
+    #ffffff,
+    var(--bg-body)
+  );
+  animation: slideUpFade 0.6s ease-out forwards;
+}
+.register-card {
+  background: var(--bg-white);
+  width: 100%;
+  max-width: 480px;
+  padding: 45px 40px;
+  border-radius: 8px;
+
+  border-top: 4px solid var(--primary-red);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06); /* Bóng đổ xám nhạt sang trọng */
+}
+
+/* Tiêu đề thương hiệu */
+.brand-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.brand-header h2 {
+  font-size: 32px;
+  letter-spacing: 1.5px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.brand-header p {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.options-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.remember-me:hover {
+  color: var(--text-main);
+}
+
+.remember-me input {
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--primary-red);
+}
+
+.forgot-pwd {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-pwd:hover {
+  color: var(--primary-red);
+  text-decoration: underline;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 25px;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.login-link a {
+  color: var(--primary-red);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.login-link a:hover {
+  color: #cc0021;
+  text-decoration: underline;
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MODAL TERMS OF SERVICE */
+.terms-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}
+.terms-modal.show {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+.terms-content {
+  background: #ffffff;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 8px;
+  border-top: 5px solid var(--primary-red, #e60023);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+.terms-header {
+  padding: 20px 25px;
+  border-bottom: 1px solid #eeeeee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 8px 8px 0 0;
+}
+.terms-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-main, #2d3436);
+}
+.close-terms {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #636e72;
+  transition: color 0.2s;
+}
+.close-terms:hover {
+  color: var(--primary-red, #e60023);
+}
+.terms-body {
+  padding: 25px;
+  overflow-y: auto;
+  color: #2d3436;
+  line-height: 1.6;
+}
+.terms-body h4 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: var(--text-main, #2d3436);
+}
+.terms-body p {
+  margin: 0 0 20px 0;
+  color: #636e72;
+  font-size: 14px;
+}
+.terms-footer {
+  padding: 20px 25px;
+  border-top: 1px solid #eeeeee;
+  background: #f8f9fa;
+  border-radius: 0 0 8px 8px;
+}

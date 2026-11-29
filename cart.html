@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASUS Gear | Shopping Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/global.css?v=4" />
+    <link rel="stylesheet" href="assets/css/cart.css?v=5" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo"><h2>ASUS <span class="highlight-rog">Headset</span></h2></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="cart.html" class="cart-btn active">🛒 Cart <span class="cart-badge" id="cartBadge">0</span></a>
+      </div>
+    </nav>
+
+    <div class="cart-container">
+      <div class="cart-items-section">
+        <div class="cart-header">
+          <h2>Shopping Cart</h2>
+          <span class="item-count" id="cartItemCountLabel">0 Items</span>
+        </div>
+        <div id="dynamicCartList">
+            <div style="padding: 40px; text-align: center; color: #636e72;">Loading cart...</div>
+        </div>
+        <div class="cart-actions">
+          <a href="products.html" class="continue-shopping">← Continue Shopping</a>
+        </div>
+      </div>
+
+      <div class="cart-summary-section">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span class="val" id="summarySubtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping Fee</span>
+          <span class="val" id="summaryShipping">$0.00</span>
+        </div>
+
+        <div class="summary-row" style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 15px; align-items: center;">
+            <span style="font-weight: bold;">Payment Method</span>
+            <select id="paymentMethodSelect" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; font-weight: bold; font-family: inherit;">
+                <option value="COD">Cash on Delivery</option>
+                <option value="CARD">Credit/Debit Card</option>
+            </select>
+        </div>
+
+        <div class="summary-total" style="margin-top: 15px;">
+          <span>Total</span>
+          <span class="total-val" id="summaryTotal">$0.00</span>
+        </div>
+
+        <button class="btn-gaming btn-checkout" id="btnProceedCheckout">PROCEED TO CHECKOUT</button>
+        <div class="secure-checkout"><span>🔒 Secure Encrypted Checkout</span></div>
+      </div>
+    </div>
+
+    <!-- COD CONFIRMATION MODAL -->
+    <div class="checkout-modal" id="confirmModal">
+        <div class="modal-box" style="text-align: center;">
+            <h2 style="margin-top: 0; color: var(--primary-red); font-family: 'ROG Fonts', sans-serif;">CONFIRM ORDER</h2>
+            
+            <p id="confirmText" style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);"></p>
+
+            <div id="dynamicAddressContainer" style="display: none; margin-bottom: 20px; text-align: left; background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <label style="font-weight: bold; font-size: 14px; color: #2d3436; display: block; margin-bottom: 8px;">📍 Shipping Address <span style="color:var(--primary-red)">*</span></label>
+                <input type="text" id="checkoutShippingAddress" placeholder="Enter your full delivery address..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 14px; box-sizing: border-box;">
+                <small style="color: var(--primary-red); font-size: 12px; display: block; margin-top: 8px;">* This address will be permanently saved to your Profile.</small>
+            </div>
+
+            <div class="modal-actions" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="btn-cancel" style="padding: 12px 24px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-weight: bold;" onclick="closeModals()">CANCEL</button>
+                <button class="btn-gaming btn-buy-now-primary" style="flex:1; width:auto;" onclick="submitOrder()">CONFIRM & BUY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LINK NEW CARD MODAL -->
+    <div class="checkout-modal" id="linkCardModal">
+        <div class="modal-box" style="text-align: center;">
+            <h2 style="margin-top: 0; color: var(--primary-red); font-family: 'ROG Fonts', sans-serif;">LINK NEW CARD</h2>
+            
+            <p style="margin-bottom: 20px; font-size: 14px; color: var(--text-muted);">
+                The system detected that you have not linked any payment card. Please enter your card information to continue (we only store the last 4 digits for security).
+            </p>
+
+            <div id="dynamicAddressContainerCard" style="display: none; margin-bottom: 20px; text-align: left; background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #e0e0e0;">
+                <label style="font-weight: bold; font-size: 14px; color: #2d3436; display: block; margin-bottom: 8px;">📍 Shipping Address <span style="color:var(--primary-red)">*</span></label>
+                <input type="text" id="checkoutShippingAddressCard" placeholder="Enter your full delivery address..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 14px; box-sizing: border-box;">
+                <small style="color: var(--primary-red); font-size: 12px; display: block; margin-top: 8px;">* This address will be permanently saved to your Profile.</small>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="newCardInput" placeholder="**** **** **** 1234" maxlength="19" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-size: 18px; letter-spacing: 2px; box-sizing: border-box; font-family: inherit;">
+            </div>
+
+            <div class="modal-actions" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="btn-cancel" style="padding: 12px 24px; border: 1px solid #ccc; background: #fff; cursor: pointer; font-weight: bold;" onclick="closeModals()">CANCEL</button>
+                <button class="btn-gaming btn-buy-now-primary" style="flex:1; width:auto;" onclick="submitOrderWithCard()">SAVE & PAY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVOICE MODAL -->
+    <div class="checkout-modal" id="invoiceModal">
+        <div class="modal-box">
+            <h2>🎉 ORDER <span style="color:#00b894">SUCCESSFUL</span></h2>
+            <p>Thank you for trusting ASUS Gear. The invoice has been saved to your account history.</p>
+            
+            <div class="invoice-box" style="margin: 20px 0; padding: 20px; background: #f9f9f9; border-radius: 8px; text-align: left;">
+                <div class="invoice-row" style="margin-bottom: 10px;"><strong>Order ID:</strong> <span id="inv_id"></span></div>
+                <div class="invoice-row" style="margin-bottom: 10px;"><strong>Date:</strong> <span id="inv_date"></span></div>
+                <div class="invoice-row" style="margin-bottom: 10px;"><strong>Payment:</strong> <span id="inv_method"></span></div>
+                <div class="invoice-row" style="font-size: 20px; color: var(--primary-red); margin-top: 15px; border-top: 1px solid #ccc; padding-top: 10px;">
+                    <strong>Total Paid:</strong> <strong id="inv_total"></strong>
+                </div>
+            </div>
+
+            <button class="btn-gaming btn-full" onclick="window.location.href='profile.html'">VIEW ORDER HISTORY</button>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js?v=10"></script>
+  </body>
+</html>

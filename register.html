@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASUS Gear | User Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/global.css" />
+    <link rel="stylesheet" href="assets/css/auth.css" />
+  </head>
+  <body>
+    <div class="register-container">
+      <div class="register-card">
+        <div class="brand-header">
+          <h2>ASUS <span class="highlight-rog">Headset</span></h2>
+          <p>Register now to stay updated on more products.</p>
+        </div>
+
+        <form action="#" method="POST" class="gaming-form" id="registerForm">
+          <div id="alertBox" style="display: none" class="alert-box"></div>
+
+          <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your name" required />
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" required />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Min. 8 characters" minlength="8" required />
+          </div>
+
+          <div class="input-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" placeholder="Retype your password" minlength="8" required />
+          </div>
+
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required />
+          </div>
+
+          <div class="options-group" style="margin-bottom: 20px; justify-content: flex-start;">
+            <label class="remember-me" style="cursor: pointer;">
+              <input type="checkbox" id="agree_terms" required />
+              <span>I agree to the <a href="#" id="openTermsLink" style="color: var(--primary-red); text-decoration: none; font-weight: bold;">Terms of Service & Privacy Policy</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-gaming">CREATE ACCOUNT</button>
+
+          <p class="login-link">
+            Already have an account? <a href="login.html">Login here</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <div class="terms-modal" id="termsModal">
+      <div class="terms-content">
+        <div class="terms-header">
+          <h2>TERMS OF SERVICE & <span style="color: var(--primary-red);">PRIVACY POLICY</span></h2>
+          <button class="close-terms" id="closeTermsBtn">×</button>
+        </div>
+        <div class="terms-body">
+          <h4>1. Acceptance of Terms</h4>
+          <p>By creating an account on ASUS Headset Store, you agree to be bound by these Terms of Service. If you do not agree, please do not use our services.</p>
+
+          <h4>2. User Accounts</h4>
+          <p>You must provide accurate and complete information when creating your account. You are solely responsible for the activity that occurs on your account and must keep your password secure.</p>
+
+          <h4>3. Privacy Policy</h4>
+          <p>We respect your privacy. We only collect the necessary information (Name, Email, Phone) to process your orders and improve our services. We do not sell your personal data to third parties.</p>
+
+          <h4>4. Order & Payment</h4>
+          <p>All prices are listed in USD. We reserve the right to cancel any orders containing pricing errors. Payments made via Credit/Debit cards are securely processed, and we only store the last 4 digits of your card.</p>
+
+          <h4>5. Returns & Refunds</h4>
+          <p>If you are not satisfied with your purchase, you may return the item within 14 days of delivery. The product must be in its original packaging. Shipping fees are non-refundable.</p>
+        </div>
+        <div class="terms-footer">
+          <button class="btn-gaming" id="acceptTermsBtn" style="width: 100%;">I UNDERSTAND AND AGREE</button>
+        </div>
+      </div>
+    </div>
+    <script src="assets/js/script.js?v=14"></script>
+  </body>
+</html>

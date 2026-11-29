@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Detail | ASUS Gear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/global.css" />
+    <link rel="stylesheet" href="assets/css/product-detail.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo"><h2>ASUS <span class="highlight-rog">Headset</span></h2></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+        <a href="cart.html" class="cart-btn active">🛒 Cart <span class="cart-badge" id="cartBadge">0</span></a>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb" style="padding: 20px 50px; color: var(--text-muted); font-weight: bold;">
+        <a href="index.html" style="color: var(--text-main); text-decoration: none;">Home</a> > 
+        <a href="products.html" style="color: var(--text-main); text-decoration: none;">Products</a> > 
+        <span id="breadcrumbName" style="color: var(--primary-red);">Loading...</span>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="product-detail-container" id="productDetailWrapper" style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+        
+        <div class="product-top-row" style="display: flex; gap: 40px; margin-bottom: 50px; flex-wrap: wrap;">
+            <div class="product-image-col" style="flex: 1; min-width: 300px; background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #eee; text-align: center;">
+                <img id="detailImage" src="" alt="Product Image" style="max-width: 100%; height: auto; object-fit: contain;">
+            </div>
+            
+            <div class="product-info-col" style="flex: 1; min-width: 300px;">
+                <h1 id="detailName" style="font-family: 'ROG Fonts', sans-serif; font-size: 28px; margin-bottom: 10px;"></h1>
+                <div id="detailBrand" style="color: var(--primary-red); font-weight: bold; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;"></div>
+                <div id="detailPrice" style="font-size: 24px; font-weight: bold; margin-bottom: 20px;"></div>
+                <div id="detailStock" style="margin-bottom: 20px; color: #00b894; font-weight: bold;"></div>
+                
+                <div class="qty-section" style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px;">
+                    <label style="font-weight: bold; color: #2d3436;">Quantity:</label>
+                    <input type="number" id="detailQty" value="1" min="1" style="width: 70px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-weight: bold; font-family: inherit;">
+                </div>
+                
+                <div class="action-buttons" style="display: flex; gap: 15px;">
+                    <button id="btnAddToCartDetail" class="btn-cart-secondary" style="padding: 15px 30px; font-size: 16px; cursor: pointer; flex: 1;">ADD TO CART</button>
+                    <button id="btnBuyNowDetail" class="btn-gaming btn-buy-now-primary" style="padding: 15px 30px; font-size: 16px; cursor: pointer; flex: 1;">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-bottom-row" style="margin-bottom: 50px;">
+            <h3 style="border-bottom: 2px solid var(--primary-red); padding-bottom: 10px; margin-bottom: 20px; text-transform: uppercase;">Product Description</h3>
+            <div id="detailDesc" style="line-height: 1.6; color: #2d3436; font-size: 15px;"></div>
+        </div>
+        
+        <div class="product-specs-row" style="margin-bottom: 50px;">
+            <h3 style="border-bottom: 2px solid var(--primary-red); padding-bottom: 10px; margin-bottom: 20px; text-transform: uppercase;">Technical Specifications</h3>
+            <table style="width: 100%; border-collapse: collapse; border: 1px solid #eee; background: #fff;">
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 15px; font-weight: bold; width: 30%; background: #f9f9f9;">Wireless Latency</td>
+                    <td style="padding: 15px;" id="specLatency">N/A</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 15px; font-weight: bold; background: #f9f9f9;">Surround Sound</td>
+                    <td style="padding: 15px;" id="specAudio">N/A</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; font-weight: bold; background: #f9f9f9;">Noise Canceling</td>
+                    <td style="padding: 15px;" id="specMic">N/A</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="product-reviews-section" id="reviewSection" style="margin-bottom: 50px;">
+            <h3 style="border-bottom: 2px solid var(--primary-red); padding-bottom: 10px; margin-bottom: 20px; text-transform: uppercase;">Customer Reviews</h3>
+            
+            <div id="reviewFormContainer" style="display: none; background: #f9f9f9; padding: 25px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #e0e0e0; box-shadow: var(--shadow-soft);">
+                <h4 style="margin-top: 0; color: var(--primary-red); font-size: 18px; margin-bottom: 15px;">★ Write a Review</h4>
+                <form id="reviewForm">
+                    <input type="hidden" id="rev_product_id" name="product_id" value="">
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-weight: bold; margin-bottom: 8px; color: #2d3436;">Rating</label>
+                        <select name="rating" id="rev_rating" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; font-family: inherit; font-size: 15px;">
+                            <option value="5">⭐⭐⭐⭐⭐ 5 Stars - Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ 4 Stars - Good</option>
+                            <option value="3">⭐⭐⭐ 3 Stars - Average</option>
+                            <option value="2">⭐⭐ 2 Stars - Poor</option>
+                            <option value="1">⭐ 1 Star - Terrible</option>
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-weight: bold; margin-bottom: 8px; color: #2d3436;">Comment</label>
+                        <textarea name="comment" id="rev_comment" rows="4" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit; font-size: 15px;" placeholder="Share your experience with this product..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-gaming" style="padding: 12px 25px; font-size: 16px;">SUBMIT REVIEW</button>
+                </form>
+            </div>
+
+            <div id="dynamicReviewsList">
+                <div style="color: #636e72; padding: 20px 0; text-align: center; font-weight: bold;">Loading reviews...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js?v=11"></script>
+  </body>
+</html>

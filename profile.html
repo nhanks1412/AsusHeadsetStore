@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASUS Gear | Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/global.css?v=3" />
+    <link rel="stylesheet" href="assets/css/profile.css?v=4" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-logo"><h2>ASUS <span class="highlight-rog">Headset</span></h2></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions">
+      </div>
+    </nav>
+
+    <div class="profile-container">
+      <aside class="profile-sidebar">
+        <div class="avatar-section">
+          <div class="avatar-wrapper">
+            <img src="" alt="Avatar" class="profile-avatar" id="sidebarAvatar" />
+            <div class="avatar-overlay" onclick="document.getElementById('avatarUploadInput').click()">CHANGE</div>
+            <input type="file" id="avatarUploadInput" class="avatar-upload-input" accept="image/*" style="display: none;" />
+          </div>
+          <h3 id="sidebarUsername">Loading...</h3>
+          <div class="role-badge" id="sidebarRole">PREMIUM SHOPPER</div>
+        </div>
+
+        <ul class="profile-nav" id="profileNavItems">
+          <li class="active" data-target="tab-account">👤 Account Details</li>
+          <li data-target="tab-security">🔒 Security & Password</li>
+          <li data-target="tab-payment">💳 Payment Methods</li>
+          <li data-target="tab-orders">📦 Order History</li>
+          <li class="logout" id="sidebarLogoutBtn">🚪 Sign Out</li>
+        </ul>
+      </aside>
+
+      <main class="profile-main">
+        <div class="profile-header">
+          <h2>COMMAND <span class="highlight-rog">CENTER</span></h2>
+          <p>Manage your loadout, security, and billing info.</p>
+        </div>
+
+        <div class="profile-tab active" id="tab-account">
+          <form id="formAccount" class="gaming-form">
+            <div class="profile-card">
+              <h3 class="card-title">General Information</h3>
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Username</label>
+                  <input type="text" id="prof_username" name="username" required />
+                </div>
+                <div class="input-group">
+                  <label>Phone Number</label>
+                  <input type="tel" id="prof_phone" name="phone" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Email Address</label>
+                  <input type="email" id="prof_email" readonly style="background: #f1f2f6; cursor: not-allowed" />
+                </div>
+                <div class="input-group">
+                  <label>Shipping Address</label>
+                  <input type="text" id="prof_address" name="address" placeholder="Example: Can Tho" />
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn-gaming btn-save">SAVE PROFILE</button>
+          </form>
+        </div>
+
+        <div class="profile-tab" id="tab-security">
+          <form id="formSecurity" class="gaming-form">
+            <div class="profile-card">
+              <h3 class="card-title">Security Settings</h3>
+              <div class="form-row">
+                <div class="input-group" style="flex: 1">
+                  <label>Current Password</label>
+                  <input type="password" id="current_password" name="current_password" required placeholder="Enter current password" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="input-group" style="flex: 1">
+                  <label>New Password</label>
+                  <input type="password" id="new_password" name="new_password" required placeholder="Minimum 8 characters" />
+                </div>
+                <div class="input-group" style="flex: 1">
+                  <label>Confirm New Password <span style="color: red">*</span></label>
+                  <input type="password" id="confirm_new_password" required placeholder="Re-enter new password" />
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn-gaming btn-save">UPDATE PASSWORD</button>
+          </form>
+        </div>
+
+        <div class="profile-tab" id="tab-payment">
+          <form id="formPayment" class="gaming-form">
+            <div class="profile-card">
+              <h3 class="card-title">Payment Methods</h3>
+              <div class="input-group">
+                <label>Select Default Method</label>
+                <select name="action_payment" id="prof_payment_method">
+                  <option value="set_cod">Cash on Delivery (COD)</option>
+                  <option value="add_card">Credit/Debit Card</option>
+                </select>
+              </div>
+
+              <div class="input-group" id="card_input_group" style="display: none">
+                <label>Card Number (Secure: We only save the last 4 digits)</label>
+                <input type="text" id="prof_card_number" name="card_number" placeholder="**** **** **** 1234" maxlength="19" />
+              </div>
+
+              <div id="saved_card_display" style="display: none; margin-top: 15px">
+                <span style="color: var(--text-muted); font-size: 14px">Current Card: 
+                  <strong id="prof_masked_card" style="color: var(--text-main)"></strong>
+                </span>
+              </div>
+            </div>
+            <button type="submit" class="btn-gaming btn-save">SAVE PAYMENT SETTINGS</button>
+          </form>
+        </div>
+
+        <div class="profile-tab" id="tab-orders">
+          <div id="orderHistoryContainer">
+            <div class="profile-card" style="text-align: center; padding: 50px 20px">
+              <div style="font-size: 40px; margin-bottom: 15px">📦</div>
+              <h3 class="card-title" style="border: none; padding: 0">Loading order history...</h3>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="assets/js/script.js?v=13"></script>
+  </body>
+</html>

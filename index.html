@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASUS Gear | Home</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/global.css?v=2" />
+    <link rel="stylesheet" href="assets/css/index.css?v=2" />
+  </head>
+  <body class="home-page">
+    <nav class="navbar">
+      <div class="nav-logo">
+        <h2>ASUS <span class="highlight-rog">Headset</span></h2>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="products.html">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+
+      <div class="nav-actions" id="navActions">
+        <a href="login.html" class="btn-nav-auth btn-login-nav">LOGIN</a>
+        <a href="register.html" class="btn-nav-auth btn-register-nav"
+          >REGISTER</a
+        >
+      </div>
+    </nav>
+
+    <header class="hero-slider">
+      <div class="slider-track" id="dynamicBannerSlider">
+        <!-- SLIDE 1 -->
+        <div
+          class="slide"
+          id="dynamicHeroBanner_1"
+          style="
+            background-color: #2d3436;
+            transition: background 0.5s ease-in-out;
+          "
+        >
+          <div
+            class="slide-content"
+            style="
+              position: relative;
+              z-index: 2;
+              padding: 40px;
+              background: rgba(0, 0, 0, 0.6);
+              border-radius: 8px;
+            "
+          >
+            <span class="badge-rog" id="dynamicHeroBadge_1"></span>
+            <h1
+              id="dynamicHeroTitle_1"
+              style="color: #fff; margin: 15px 0"
+            ></h1>
+            <p
+              id="dynamicHeroDesc_1"
+              style="color: #dcdde1; font-size: 18px; margin-bottom: 25px"
+            ></p>
+            <a
+              href="#"
+              class="btn-gaming"
+              id="dynamicHeroBtn_1"
+              style="display: inline-block"
+            ></a>
+          </div>
+        </div>
+
+        <div
+          class="slide"
+          id="dynamicHeroBanner_2"
+          style="
+            background-color: #1e272e;
+            transition: background 0.5s ease-in-out;
+          "
+        >
+          <div
+            class="slide-content"
+            style="
+              position: relative;
+              z-index: 2;
+              padding: 40px;
+              background: rgba(0, 0, 0, 0.6);
+              border-radius: 8px;
+            "
+          >
+            <span class="badge-tuf" id="dynamicHeroBadge_2"></span>
+            <h1
+              id="dynamicHeroTitle_2"
+              style="color: #fff; margin: 15px 0"
+            ></h1>
+            <p
+              id="dynamicHeroDesc_2"
+              style="color: #dcdde1; font-size: 18px; margin-bottom: 25px"
+            ></p>
+            <a
+              href="#"
+              class="btn-gaming"
+              id="dynamicHeroBtn_2"
+              style="display: inline-block"
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="flash-sale-section">
+      <div class="section-header">
+        <h3>⚡ FLASH SALE <span class="highlight-rog">DEALS</span></h3>
+        <a href="products.html" class="view-all">View All Deals →</a>
+      </div>
+
+      <div class="product-grid-5" id="dynamicFlashSale"></div>
+    </section>
+
+    <script src="assets/js/script.js?v=4"></script>
+  </body>
+</html>

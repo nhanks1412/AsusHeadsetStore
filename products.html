@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASUS Gear | All Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/global.css?v=3" />
+    <link rel="stylesheet" href="assets/css/products.css?v=5" />
+  </head>
+  <body class="home-page">
+    <nav class="navbar">
+      <div class="nav-logo">
+        <h2>ASUS <span class="highlight-rog">Headset</span></h2>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">All Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navActions"></div>
+    </nav>
+
+    <div class="products-container">
+      <aside class="filter-sidebar">
+        <h3 class="sidebar-title">⚙️ TECH FILTERS</h3>
+
+        <div class="filter-group">
+          <h4 class="filter-title">Brand Line</h4>
+          <label class="filter-option"><input type="checkbox" name="f_brand" value="ROG" /> ROG (Republic of Gamers)</label>
+          <label class="filter-option"><input type="checkbox" name="f_brand" value="TUF" /> TUF Gaming</label>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-title">Wireless Latency</h4>
+          <label class="filter-option"><input type="checkbox" name="f_latency" value="2.4GHz Ultra-low" /> 2.4GHz Ultra-low</label>
+          <label class="filter-option"><input type="checkbox" name="f_latency" value="Bluetooth 5.2" /> Bluetooth 5.2</label>
+          <label class="filter-option"><input type="checkbox" name="f_latency" value="Bluetooth 5.3" /> Bluetooth 5.3</label>
+          <label class="filter-option"><input type="checkbox" name="f_latency" value="Wired (Type C/3.5mm)" /> Wired (Type C/3.5mm)</label>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-title">Audio Tech</h4>
+          <label class="filter-option"><input type="checkbox" name="f_audio" value="Virtual 7.1 Surround" /> Virtual 7.1 Surround</label>
+          <label class="filter-option"><input type="checkbox" name="f_audio" value="High-Res ESS Quad-DAC" /> High-Res ESS Quad-DAC</label>
+          <label class="filter-option"><input type="checkbox" name="f_audio" value="Stereo" /> Stereo (Standard)</label>
+          <label class="filter-option"><input type="checkbox" name="f_audio" value="Spatial Audio" /> Spatial Audio</label>
+        </div>
+
+        <div class="filter-group">
+          <h4 class="filter-title">Microphone</h4>
+          <label class="filter-option"><input type="checkbox" name="f_mic" value="AI Noise-Canceling" /> AI Noise-Canceling</label>
+          <label class="filter-option"><input type="checkbox" name="f_mic" value="Detachable Boom Mic" /> Detachable Boom Mic</label>
+          <label class="filter-option"><input type="checkbox" name="f_mic" value="Built-in Mic" /> Built-in Mic</label>
+          <label class="filter-option"><input type="checkbox" name="f_mic" value="None" /> None</label>
+        </div>
+
+        <button class="btn-gaming btn-full" id="btnApplyFilters">APPLY FILTERS</button>
+      </aside>
+
+      <main class="products-main">
+        <div class="products-header">
+          <h2 id="resultCountText">Showing Results (0)</h2>
+          <div class="header-actions">
+            <select class="sort-dropdown" id="sortDropdown">
+              <option value="newest">Sort by: Newest</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+            <button class="btn-compare" id="btnCompare" onclick="openCompareModal()">⚖️ COMPARE SELECTED (0)</button>
+          </div>
+        </div>
+
+        <div class="product-grid-3" id="storeProductsGrid">
+          <div class="grid-status-msg">Loading products...</div>
+        </div>
+
+        <div class="pagination" id="dynamicPagination"></div>
+      </main>
+    </div>
+
+    <div class="compare-modal" id="compareModal">
+      <div class="compare-content">
+        <div class="compare-header">
+          <h2>HEADSET <span class="highlight-rog">COMPARISON</span></h2>
+          <button class="close-compare" onclick="closeCompareModal()">&times;</button>
+        </div>
+        <div class="compare-table-wrapper">
+          <table class="compare-table" id="compareTable"></table>
+        </div>
+      </div>
+    </div>
+    <script src="assets/js/script.js?v=12"></script>
+  </body>
+</html>
